@@ -1,0 +1,44 @@
+{
+  "name": "sui-faucet-reliability-layer",
+  "version": "0.2.0",
+  "description": "Sui Onboarding Reliability Layer for faucet access (PoC)",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "sui-faucet": "bin/sui-faucet.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('No build step required for JS PoC')\"",
+    "lint": "node --check src/*.js bin/*.js test/*.js test/helpers/*.js",
+    "test": "node --test test/*.test.js",
+    "test:all": "npm run lint && npm test",
+    "cli": "node bin/sui-faucet.js",
+    "faucet": "node bin/sui-faucet.js request",
+    "health": "node bin/sui-faucet.js health --json",
+    "serve": "npm --prefix web run build && node bin/sui-faucet.js serve --port 8787",
+    "benchmark:dry": "node bin/sui-faucet.js benchmark --network devnet --runs 20 --concurrency 2 --dry-run",
+    "evidence": "node bin/sui-faucet.js evidence --network devnet --runs 40 --dry-run",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build",
+    "web:preview": "npm --prefix web run preview"
+  },
+  "keywords": [
+    "sui",
+    "faucet",
+    "reliability",
+    "infra",
+    "developer-tooling",
+    "onboarding"
+  ],
+  "license": "MIT"
+}
