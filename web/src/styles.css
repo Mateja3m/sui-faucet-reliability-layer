@@ -1,0 +1,456 @@
+:root {
+  font-family: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
+  color: #f3efe6;
+  background:
+    radial-gradient(circle at top left, rgba(254, 214, 89, 0.18), transparent 28%),
+    radial-gradient(circle at 85% 12%, rgba(89, 194, 255, 0.16), transparent 24%),
+    linear-gradient(180deg, #12100d 0%, #191611 38%, #0f1721 100%);
+  line-height: 1.4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+code {
+  font-family: "IBM Plex Mono", "SFMono-Regular", monospace;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.appShell {
+  width: min(1380px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 32px 0 56px;
+}
+
+.hero,
+.commandGrid,
+.resultsGrid,
+.dataPanel,
+.alertPanel {
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+  align-items: stretch;
+  margin-bottom: 22px;
+}
+
+.heroCopy,
+.heroPanel,
+.controlPanel,
+.metricsPanel,
+.resultPanel,
+.dataPanel,
+.alertPanel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(14, 18, 24, 0.74);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+}
+
+.heroCopy {
+  border-radius: 32px;
+  padding: 34px;
+  overflow: hidden;
+}
+
+.heroCopy h1 {
+  margin: 0;
+  max-width: 12ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+}
+
+.heroText {
+  max-width: 62ch;
+  color: rgba(243, 239, 230, 0.8);
+  font-size: 1rem;
+  margin-top: 18px;
+}
+
+.eyebrow,
+.microLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  color: #d9b86c;
+}
+
+.heroPanel {
+  border-radius: 32px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.statusDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  box-shadow: 0 0 18px currentColor;
+}
+
+.statusDot-live {
+  background: #68f0a2;
+  color: #68f0a2;
+}
+
+.statusDot-down {
+  background: #ff6b6b;
+  color: #ff6b6b;
+}
+
+.statusDot-idle {
+  background: #f8cf75;
+  color: #f8cf75;
+}
+
+.statusValue {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.heroStats {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.statCard {
+  border-radius: 22px;
+  padding: 16px;
+  min-height: 112px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.statHeadline {
+  margin-top: 10px;
+  font-size: 0.98rem;
+  word-break: break-word;
+  color: #f5f0df;
+}
+
+.statValue {
+  margin-top: 10px;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.alertPanel {
+  border-radius: 22px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  color: #ffd0d0;
+  border-color: rgba(255, 113, 113, 0.34);
+  background: rgba(78, 16, 24, 0.72);
+}
+
+.commandGrid {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+  margin-bottom: 22px;
+}
+
+.controlPanel,
+.metricsPanel,
+.resultPanel,
+.dataPanel {
+  border-radius: 28px;
+  padding: 24px;
+}
+
+.sectionHeader {
+  margin-bottom: 18px;
+}
+
+.sectionHeader h2 {
+  margin: 6px 0 0;
+  font-size: 1.7rem;
+  line-height: 1.05;
+}
+
+label {
+  display: block;
+  margin-bottom: 14px;
+  color: rgba(243, 239, 230, 0.88);
+  font-size: 0.94rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff9ef;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 128px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(248, 207, 117, 0.76);
+  box-shadow: 0 0 0 3px rgba(248, 207, 117, 0.12);
+}
+
+select option {
+  color: #0f1117;
+}
+
+.fieldGrid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.toggleCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 75px;
+  margin-top: 2px;
+  padding: 0 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.toggleCard input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+
+.buttonRow {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+button {
+  padding: 14px 18px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  color: #1d1711;
+  font-weight: 700;
+  background: linear-gradient(135deg, #f8cf75, #ff9c6d);
+  box-shadow: 0 12px 34px rgba(248, 207, 117, 0.24);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.buttonGhost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4ecdb;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+.scoreboard {
+  display: grid;
+  gap: 14px;
+}
+
+.endpointCard {
+  border-radius: 22px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.endpointCardTop {
+  background: linear-gradient(135deg, rgba(248, 207, 117, 0.12), rgba(89, 194, 255, 0.08));
+  border-color: rgba(248, 207, 117, 0.22);
+}
+
+.endpointHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+}
+
+.endpointHeader h3 {
+  margin: 10px 0 0;
+  font-size: 1.08rem;
+  word-break: break-word;
+}
+
+.rankPill,
+.scoreBubble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+}
+
+.rankPill {
+  min-width: 44px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8cf75;
+  font-size: 0.82rem;
+}
+
+.scoreBubble {
+  width: 62px;
+  height: 62px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1b1711;
+  background: linear-gradient(135deg, #f8cf75, #ffb692);
+}
+
+.endpointMetrics {
+  margin-top: 18px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.endpointMetrics span {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(243, 239, 230, 0.58);
+}
+
+.endpointMetrics strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 1rem;
+}
+
+.resultsGrid {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 22px;
+}
+
+pre {
+  margin: 0;
+  min-height: 280px;
+  max-height: 440px;
+  overflow: auto;
+  padding: 18px;
+  border-radius: 18px;
+  background: #09101a;
+  color: #d8f1ff;
+  border: 1px solid rgba(89, 194, 255, 0.16);
+}
+
+.detailsGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dataBlock {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 14px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #f6edd5;
+}
+
+.emptyState {
+  border-radius: 18px;
+  padding: 24px;
+  color: rgba(243, 239, 230, 0.68);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 1080px) {
+  .hero,
+  .commandGrid,
+  .resultsGrid,
+  .detailsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .appShell {
+    width: min(100vw - 18px, 100%);
+    padding: 16px 0 28px;
+  }
+
+  .heroCopy,
+  .heroPanel,
+  .controlPanel,
+  .metricsPanel,
+  .resultPanel,
+  .dataPanel {
+    border-radius: 22px;
+    padding: 18px;
+  }
+
+  .heroStats,
+  .fieldGrid,
+  .buttonRow,
+  .endpointMetrics {
+    grid-template-columns: 1fr;
+  }
+
+  .heroCopy h1 {
+    max-width: 100%;
+    font-size: clamp(2.3rem, 12vw, 3.5rem);
+  }
+}
