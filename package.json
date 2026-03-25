@@ -4,6 +4,9 @@
   "description": "Sui Onboarding Reliability Layer for faucet access (PoC)",
   "type": "module",
   "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
   "bin": {
     "sui-faucet": "bin/sui-faucet.js"
   },
@@ -40,5 +43,13 @@
     "developer-tooling",
     "onboarding"
   ],
+  "homepage": "https://github.com/Mateja3m/sui-faucet-reliability-layer#readme",
+  "bugs": {
+    "url": "https://github.com/Mateja3m/sui-faucet-reliability-layer/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mateja3m/sui-faucet-reliability-layer.git"
+  },
   "license": "MIT"
 }

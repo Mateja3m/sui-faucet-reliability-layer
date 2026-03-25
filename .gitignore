@@ -4,6 +4,7 @@ node_modules/
 # Build artifacts
 dist/
 build/
+*.tgz
 
 # Reports and coverage
 reports/
